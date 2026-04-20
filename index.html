@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INVALSI Competenze Digitali 2025-26</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --card: #161d2e;
+    --border: #1e2d45;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --danger: #ef4444;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ---- HEADER ---- */
+  header {
+    position: relative;
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, #0a1628 0%, var(--bg) 70%);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(0,212,255,0.03) 60px, rgba(0,212,255,0.03) 61px),
+      repeating-linear-gradient(0deg,  transparent, transparent 60px, rgba(0,212,255,0.03) 60px, rgba(0,212,255,0.03) 61px);
+  }
+  .badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.25rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s ease both;
+  }
+  header h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  header h1 span { color: var(--accent); }
+  header p.sub {
+    margin-top: 0.8rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  /* ---- NAV TABS ---- */
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 1rem 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.3);
+  }
+  nav button {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.45rem 1.1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  nav button:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,212,255,0.05); }
+  nav button.active { background: var(--accent); border-color: var(--accent); color: #000; }
+
+  /* ---- MAIN ---- */
+  main { max-width: 900px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+  .section { display: none; animation: fadeUp 0.4s ease both; }
+  .section.visible { display: block; }
+
+  /* ---- SECTION TITLE ---- */
+  .sec-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--text);
+  }
+  .sec-title .icon {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  /* ---- CARDS ---- */
+  .grid { display: grid; gap: 1rem; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.3rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,212,255,0.08); }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--card-accent, var(--accent));
+  }
+  .card h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--card-accent, var(--accent));
+  }
+  .card p, .card li {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #94a3b8;
+  }
+  .card ul { padding-left: 1.1rem; margin-top: 0.4rem; }
+  .card li { margin-bottom: 0.25rem; }
+
+  /* accent colors per area */
+  .c-cyan  { --card-accent: #00d4ff; }
+  .c-violet{ --card-accent: #7c3aed; }
+  .c-green { --card-accent: #10b981; }
+  .c-amber { --card-accent: #f59e0b; }
+  .c-red   { --card-accent: #ef4444; }
+  .c-pink  { --card-accent: #ec4899; }
+
+  /* ---- CONOSCENZE EXPANDABLE ---- */
+  .know-item {
+    border-bottom: 1px solid var(--border);
+    padding: 0.35rem 0;
+  }
+  .know-item:last-child { border-bottom: none; }
+  .know-q {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.84rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    padding: 0.3rem 0;
+    user-select: none;
+    transition: color 0.15s;
+  }
+  .know-q:hover { color: var(--text); }
+  .know-q .arrow {
+    flex-shrink: 0;
+    font-size: 0.65rem;
+    margin-top: 3px;
+    transition: transform 0.2s;
+    color: var(--muted);
+  }
+  .know-item.open .know-q { color: var(--text); font-weight: 600; }
+  .know-item.open .arrow { transform: rotate(90deg); color: var(--accent); }
+  .know-ans {
+    display: none;
+    font-size: 0.81rem;
+    line-height: 1.65;
+    color: #7dd3fc;
+    background: rgba(0,212,255,0.06);
+    border-left: 3px solid var(--accent);
+    padding: 0.55rem 0.8rem;
+    margin: 0.3rem 0 0.5rem;
+    border-radius: 0 6px 6px 0;
+  }
+  .know-item.open .know-ans { display: block; }
+
+  /* ---- FRAMEWORK DIGCOMP ---- */
+  .digcomp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .digcomp-area {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .digcomp-area:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  .digcomp-area .num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .digcomp-area .label { font-size: 0.75rem; font-weight: 600; color: var(--muted); line-height: 1.3; }
+
+  /* ---- CHECKLIST ---- */
+  .checklist { list-style: none; display: grid; gap: 0.5rem; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+  .checklist li:hover { border-color: var(--accent3); background: rgba(16,185,129,0.05); }
+  .checklist li.done { border-color: var(--accent3); background: rgba(16,185,129,0.07); color: #6ee7b7; }
+  .checklist li.done .check { background: var(--accent3); border-color: var(--accent3); }
+  .checklist li.done .check::after { opacity: 1; }
+  .check {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .check::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    color: #000;
+    font-weight: 700;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  /* ---- QUIZ ---- */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.2);
+  }
+  .quiz-card .q-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .quiz-card .q-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .options { display: grid; gap: 0.5rem; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .opt:hover { border-color: var(--accent); background: rgba(0,212,255,0.05); }
+  .opt.correct { border-color: var(--accent3); background: rgba(16,185,129,0.1); color: #6ee7b7; }
+  .opt.wrong   { border-color: var(--danger); background: rgba(239,68,68,0.1); color: #fca5a5; }
+  .opt .letter {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .explanation {
+    display: none;
+    margin-top: 0.8rem;
+    padding: 0.8rem 1rem;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: #7dd3fc;
+  }
+  .explanation.show { display: block; }
+  .quiz-score {
+    font-family: 'IBM Plex Mono', monospace;
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ---- STRATEGIE ---- */
+  .strategy-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .strategy-box h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    color: var(--text);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .tag-cyan   { background: rgba(0,212,255,0.15);  color: var(--accent); }
+  .tag-green  { background: rgba(16,185,129,0.15); color: var(--accent3); }
+  .tag-amber  { background: rgba(245,158,11,0.15); color: var(--accent4); }
+  .tag-violet { background: rgba(124,58,237,0.15); color: #a78bfa; }
+  .tip-list { list-style: none; display: grid; gap: 0.4rem; }
+  .tip-list li {
+    font-size: 0.84rem;
+    color: #94a3b8;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.5;
+  }
+  .tip-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; }
+
+  /* ---- GLOSSARIO ---- */
+  .gloss-item {
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+  }
+  .gloss-term {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    min-width: 160px;
+    flex-shrink: 0;
+  }
+  .gloss-def { font-size: 0.83rem; color: #94a3b8; line-height: 1.6; }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- PROGRESS BAR ---- */
+  .progress-wrap {
+    background: var(--border);
+    border-radius: 99px;
+    height: 8px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 600px) {
+    .gloss-item { flex-direction: column; gap: 0.3rem; }
+    .gloss-term { min-width: unset; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">📋 Ripasso INVALSI 2025–26</div>
+  <h1>Competenze <span>Digitali</span></h1>
+  <p class="sub" style="animation:fadeUp 0.7s ease 0.15s both;">Anno scolastico 2025–2026</p>
+  <p class="sub" style="animation:fadeUp 0.7s ease 0.2s both;">Framework DigComp · Conoscenze · Strategie · Quiz · Glossario</p>
+  <p style="margin-top:0.6rem;font-size:0.82rem;color:var(--accent);font-style:italic;animation:fadeUp 0.7s ease 0.3s both;">A cura dell'animatrice digitale: <span style="color:#ffffff;font-style:normal;">Lorena Marceddu</span></p>
+</header>
+
+<nav id="nav">
+  <button class="active" onclick="show('framework')">🧭 Framework</button>
+  <button onclick="show('conoscenze')">📚 Conoscenze</button>
+  <button onclick="show('checklist')">✅ Checklist</button>
+  <button onclick="show('quiz')">🎯 Quiz</button>
+  <button onclick="show('strategie')">🧠 Strategie</button>
+  <button onclick="show('glossario')">📖 Glossario</button>
+</nav>
+
+<main>
+
+<!-- ===== FRAMEWORK ===== -->
+<section class="section visible" id="framework">
+  <div class="sec-title"><div class="icon">🧭</div> Framework DigComp – Le 5 Aree</div>
+
+  <p style="font-size:0.85rem;color:#94a3b8;margin-bottom:1.2rem;">
+    La prova INVALSI si basa sul <strong style="color:var(--text)">DigComp 2.2</strong> (Digital Competence Framework for Citizens), 
+    il modello europeo che struttura le competenze digitali in <strong style="color:var(--accent)">5 aree</strong> e 21 competenze.
+  </p>
+
+  <div class="digcomp-grid">
+    <div class="digcomp-area" style="border-color:#00d4ff33">
+      <div class="num" style="color:#00d4ff">1</div>
+      <div class="label">Alfabetizzazione su informazioni e dati</div>
+    </div>
+    <div class="digcomp-area" style="border-color:#ede9fe">
+      <div class="num" style="color:#7c3aed">2</div>
+      <div class="label">Comunicazione e collaborazione</div>
+    </div>
+    <div class="digcomp-area" style="border-color:#10b98155">
+      <div class="num" style="color:#10b981">3</div>
+      <div class="label">Creazione di contenuti digitali</div>
+    </div>
+    <div class="digcomp-area" style="border-color:#f59e0b55">
+      <div class="num" style="color:#f59e0b">4</div>
+      <div class="label">Sicurezza</div>
+    </div>
+    <div class="digcomp-area" style="border-color:#ec489955">
+      <div class="num" style="color:#ec4899">5</div>
+      <div class="label">Risoluzione di problemi</div>
+    </div>
+  </div>
+
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Ogni area è divisa in <strong style="color:var(--text)">dimensioni</strong> (sottocategorie). La prova valuta 3 livelli di padronanza: <span style="color:#00d4ff">Base</span> · <span style="color:#f59e0b">Intermedio</span> · <span style="color:#ec4899">Avanzato</span>.</p>
+
+  <div class="grid grid-2">
+
+    <div class="card c-cyan">
+      <h3>🔍 Area 1 – Alfabetizzazione su Informazione e Dati</h3>
+      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem;">Articolare esigenze informative, recuperare e valutare dati, gestire contenuti digitali.</p>
+      <ul>
+        <li><strong style="color:#00d4ff">1.1</strong> Navigare, ricercare e filtrare dati, informazioni e contenuti digitali</li>
+        <li><strong style="color:#00d4ff">1.2</strong> Valutare dati, informazioni e contenuti digitali (credibilità, affidabilità delle fonti)</li>
+        <li><strong style="color:#00d4ff">1.3</strong> Gestire dati, informazioni e contenuti digitali (organizzare, archiviare, recuperare)</li>
+      </ul>
+    </div>
+
+    <div class="card c-violet">
+      <h3>💬 Area 2 – Comunicazione e Collaborazione</h3>
+      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem;">Interagire, comunicare, collaborare tramite tecnologie digitali. Gestire identità e reputazione.</p>
+      <ul>
+        <li><strong style="color:#5b21b6">2.1</strong> Interagire con gli altri attraverso le tecnologie</li>
+        <li><strong style="color:#5b21b6">2.2</strong> Condividere informazioni attraverso le tecnologie digitali</li>
+        <li><strong style="color:#5b21b6">2.3</strong> Esercitare la cittadinanza attraverso le tecnologie digitali</li>
+        <li><strong style="color:#5b21b6">2.4</strong> Collaborare attraverso le tecnologie digitali</li>
+        <li><strong style="color:#5b21b6">2.5</strong> Netiquette (norme di comportamento negli ambienti digitali)</li>
+        <li><strong style="color:#5b21b6">2.6</strong> Gestire l'identità digitale</li>
+      </ul>
+    </div>
+
+    <div class="card c-green">
+      <h3>🎨 Area 3 – Creazione di Contenuti Digitali</h3>
+      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem;">Creare, modificare e integrare contenuti. Conoscere copyright e licenze. Programmare.</p>
+      <ul>
+        <li><strong style="color:#10b981">3.1</strong> Sviluppare contenuti digitali (creare e modificare in diversi formati)</li>
+        <li><strong style="color:#10b981">3.2</strong> Integrare e rielaborare contenuti digitali (migliorare, combinare, creare di nuovi)</li>
+        <li><strong style="color:#10b981">3.3</strong> Copyright e licenze (come si applicano a dati, informazioni e contenuti)</li>
+        <li><strong style="color:#10b981">3.4</strong> Programmazione (sequenze di istruzioni per risolvere problemi)</li>
+      </ul>
+    </div>
+
+    <div class="card c-amber">
+      <h3>🔒 Area 4 – Sicurezza</h3>
+      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem;">Proteggere dispositivi, dati personali e privacy. Conoscere rischi e minacce digitali.</p>
+      <ul>
+        <li><strong style="color:#f59e0b">4.1</strong> Proteggere i dispositivi (misure di sicurezza, rischi e minacce digitali)</li>
+        <li><strong style="color:#f59e0b">4.2</strong> Proteggere i dati personali e la privacy (Privacy Policy, tracciamento, GDPR)</li>
+        <li><strong style="color:#f59e0b">4.3</strong> Proteggere la salute e il benessere (uso consapevole, dipendenza digitale)</li>
+        <li><strong style="color:#f59e0b">4.4</strong> Proteggere l'ambiente (impatto ambientale delle tecnologie digitali)</li>
+      </ul>
+    </div>
+
+    <div class="card c-pink" style="grid-column: 1 / -1;">
+      <h3>⚙️ Area 5 – Risoluzione di Problemi</h3>
+      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem;">Risolvere problemi tecnici, identificare soluzioni digitali, aggiornare le proprie competenze.</p>
+      <ul>
+        <li><strong style="color:#ec4899">5.1</strong> Risolvere problemi tecnici (identificare e risolvere problemi con dispositivi e ambienti digitali)</li>
+        <li><strong style="color:#ec4899">5.2</strong> Identificare i bisogni e le risposte tecnologiche (trovare soluzioni digitali appropriate)</li>
+        <li><strong style="color:#ec4899">5.3</strong> Utilizzare le tecnologie digitali in modo creativo (innovare con gli strumenti digitali)</li>
+        <li><strong style="color:#ec4899">5.4</strong> Identificare i gap di competenza digitale (valutare le proprie lacune e colmarle)</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- LIVELLI DI PADRONANZA -->
+  <div class="sec-title" style="margin-top:2rem;font-size:1.1rem;"><div class="icon" style="background:var(--accent2)">📊</div> Livelli di Padronanza nella Prova</div>
+  <div class="grid grid-3">
+    <div class="card c-cyan">
+      <h3>🟢 Livello Base</h3>
+      <p>Riconosce, identifica e descrive concetti e situazioni digitali semplici. Risponde a scenari pratici quotidiani. <em>Esempio: riconoscere un'email sospetta, scegliere una password sicura.</em></p>
+    </div>
+    <div class="card c-amber">
+      <h3>🟡 Livello Intermedio</h3>
+      <p>Spiega, distingue e confronta situazioni digitali più complesse. Applica conoscenze a scenari variati. <em>Esempio: spiegare come funziona il ranking di Google, gestire i cookie per proteggere la privacy.</em></p>
+    </div>
+    <div class="card c-pink">
+      <h3>🔴 Livello Avanzato</h3>
+      <p>Analizza, valuta e risolve problemi digitali articolati. Applica strategie in situazioni nuove e complesse. <em>Esempio: variare le strategie di ricerca, riconoscere meccanismi di monetizzazione delle piattaforme.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONOSCENZE ===== -->
+<section class="section" id="conoscenze">
+  <div class="sec-title"><div class="icon">📚</div> Conoscenze Chiave da Ripassare</div>
+  <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1.2rem;">Clicca su ogni argomento per vedere la risposta completa da memorizzare.</p>
+
+  <div class="grid grid-2">
+
+    <!-- INTERNET E RETI -->
+    <div class="card c-cyan">
+      <h3>🌐 Internet e Reti</h3>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>HTTP vs HTTPS: qual è la differenza?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">HTTP (HyperText Transfer Protocol) è il protocollo base per il trasferimento di pagine web, ma non cifra i dati. HTTPS aggiunge il protocollo TLS/SSL che cripta la comunicazione tra browser e server, proteggendo i dati da intercettazioni. Si riconosce dal lucchetto nella barra degli indirizzi.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è un indirizzo IP e a cosa serve il DNS?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">L'indirizzo IP (es. 142.250.180.14) è il numero univoco che identifica ogni dispositivo su una rete. Il DNS (Domain Name System) è il "traduttore" che converte i nomi di dominio leggibili (es. google.com) negli indirizzi IP numerici che i computer usano per comunicare.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Differenza tra LAN, WAN e Internet</span><span class="arrow">▶</span></div>
+        <div class="know-ans">LAN (Local Area Network): rete locale limitata a un edificio o campus (es. rete scolastica). WAN (Wide Area Network): rete geograficamente estesa che collega più LAN anche in paesi diversi. Internet è la WAN globale pubblica che collega miliardi di dispositivi nel mondo.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Browser vs motore di ricerca: in cosa differiscono?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il browser (Chrome, Firefox, Safari, Edge) è il programma software che permette di navigare in Internet e visualizzare le pagine web. Il motore di ricerca (Google, Bing, DuckDuckGo) è un servizio web che indicizza e trova contenuti online. Si usa il browser per accedere al motore di ricerca.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è il Cloud computing? Esempi di servizi</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il cloud computing è l'erogazione di risorse informatiche (archiviazione, elaborazione, software) tramite Internet, senza hardware locale. Esempi: Google Drive / OneDrive (archiviazione), Google Docs (software online), Netflix (streaming), Gmail (email). I modelli sono IaaS (infrastruttura), PaaS (piattaforma), SaaS (software).</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cosa sono i cookie e la cache del browser?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">I cookie sono piccoli file di testo salvati dal browser per ricordare preferenze, sessioni di accesso e dati di navigazione. La cache è una memoria temporanea che conserva copie di pagine web già visitate per velocizzare i caricamenti futuri. Entrambi possono essere cancellati dalle impostazioni del browser.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>⭐ Internet e Web: qual è la differenza?</span><span class="arrow">▶</span></div>
+        <div class="know-ans"><strong style="color:#e2e8f0">Internet</strong> è l'infrastruttura fisica globale: l'insieme di cavi, router, server e protocolli (TCP/IP) che collegano miliardi di dispositivi nel mondo. Esiste dagli anni '70 (ARPANET).<br><br><strong style="color:#e2e8f0">Il Web (World Wide Web)</strong> è un servizio che viaggia su Internet: è l'insieme delle pagine e risorse collegate da link ipertestuali, accessibili tramite browser usando il protocollo HTTP/HTTPS. È stato inventato da Tim Berners-Lee nel 1991.<br><br><strong style="color:#00d4ff">Analogia:</strong> Internet è come la rete stradale, il Web è come il traffico delle automobili su quella rete. Altri servizi che usano Internet ma NON sono il Web: email (SMTP/IMAP), messaggistica istantanea, VoIP (chiamate), FTP (trasferimento file), streaming.</div>
+      </div>
+    </div>
+
+    <!-- HARDWARE E SOFTWARE -->
+    <div class="card c-violet">
+      <h3>💾 Hardware e Software</h3>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>CPU, RAM, ROM, HDD, SSD: cosa fanno?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">CPU (Central Processing Unit): esegue i calcoli e le istruzioni, è il "cervello" del computer. RAM (Random Access Memory): memoria volatile e temporanea, perde i dati allo spegnimento. ROM: memoria permanente di sola lettura, contiene il firmware. HDD: memoria di massa magnetica, capiente ma più lenta. SSD: memoria di massa a stato solido, molto più veloce dell'HDD.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Dispositivi di input e output: esempi</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Input (inviano dati al computer): tastiera, mouse, microfono, webcam, scanner, touchscreen. Output (ricevono dati dal computer): monitor, stampante, casse audio, proiettore. Alcuni dispositivi sono sia input che output: touchscreen, cuffie con microfono, disco rigido esterno.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è un sistema operativo? Esempi</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il sistema operativo (SO) è il software di base che gestisce le risorse hardware e fornisce i servizi fondamentali alle applicazioni. Fa da intermediario tra utente, software e hardware. Esempi: Windows (Microsoft), macOS (Apple), Linux (open source), Android e iOS (mobile). Senza SO il computer non funziona.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Software applicativo vs software di sistema</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il software di sistema gestisce il computer (sistema operativo, driver, antivirus, utility). Il software applicativo serve a svolgere compiti specifici dell'utente: elaborazione testi (Word), fogli di calcolo (Excel), browser, giochi, app di messaggistica. Il software applicativo funziona sopra il software di sistema.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Open source vs software proprietario</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Open source: il codice sorgente è pubblico, chiunque può leggerlo, modificarlo e ridistribuirlo (es. Linux, Firefox, LibreOffice). Software proprietario: il codice è segreto, i diritti d'uso sono dell'azienda produttrice, spesso a pagamento (es. Windows, Microsoft Office, Adobe Photoshop). Open source non significa sempre gratuito.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Perché sono importanti gli aggiornamenti software?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Gli aggiornamenti (update/patch) correggono vulnerabilità di sicurezza scoperte dopo il rilascio del software, aggiungono nuove funzioni e migliorano la stabilità. Non installare gli aggiornamenti espone il dispositivo ad attacchi informatici che sfruttano le falle note. Gli aggiornamenti automatici sono la soluzione più sicura.</div>
+      </div>
+    </div>
+
+    <!-- FORMATI FILE -->
+    <div class="card c-green">
+      <h3>📄 Documenti e Formati File</h3>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Principali estensioni di file e loro utilizzo</span><span class="arrow">▶</span></div>
+        <div class="know-ans">.docx = documento Word (testo). .pdf = documento non modificabile, universale. .xlsx = foglio di calcolo Excel. .pptx = presentazione PowerPoint. .jpg/.jpeg = immagine compressa. .png = immagine con trasparenza, senza perdita. .mp4 = video. .mp3 = audio. .zip/.rar = archivio compresso. .exe = programma eseguibile Windows.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>⭐ Differenza tra i principali tipi di file</span><span class="arrow">▶</span></div>
+        <div class="know-ans">
+          <strong style="color:#10b981">📝 File di testo e documenti</strong><br>
+          <b style="color:#e2e8f0">.txt</b> – testo semplice, nessuna formattazione, leggerissimo.<br>
+          <b style="color:#e2e8f0">.docx</b> – documento Word con formattazione (font, immagini, tabelle), modificabile.<br>
+          <b style="color:#e2e8f0">.pdf</b> – formato universale non modificabile (o difficilmente), mantiene il layout su qualsiasi dispositivo. Ideale per condividere documenti definitivi.<br>
+          <b style="color:#e2e8f0">.odt</b> – equivalente open source del .docx (LibreOffice).<br><br>
+          <strong style="color:#10b981">🖼️ File immagine</strong><br>
+          <b style="color:#e2e8f0">.jpg/.jpeg</b> – compressione lossy, file piccolo, ideale per fotografie. Perde qualità ad ogni salvataggio.<br>
+          <b style="color:#e2e8f0">.png</b> – compressione lossless, supporta trasparenza (sfondo trasparente), ottimo per loghi e grafiche.<br>
+          <b style="color:#e2e8f0">.gif</b> – immagini animate, bassa qualità, max 256 colori.<br>
+          <b style="color:#e2e8f0">.svg</b> – grafica vettoriale, scalabile senza perdita di qualità (usato per loghi e icone).<br>
+          <b style="color:#e2e8f0">.webp</b> – formato moderno di Google, compressione migliore di jpg e png.<br><br>
+          <strong style="color:#10b981">🎵 File audio</strong><br>
+          <b style="color:#e2e8f0">.mp3</b> – compressione lossy, molto diffuso, file piccoli, leggera perdita qualità.<br>
+          <b style="color:#e2e8f0">.wav</b> – audio non compresso, qualità massima, file molto grandi.<br>
+          <b style="color:#e2e8f0">.flac</b> – compressione lossless, qualità identica al WAV ma file più piccoli.<br>
+          <b style="color:#e2e8f0">.ogg</b> – formato open source, buona qualità, usato nei videogiochi.<br><br>
+          <strong style="color:#10b981">🎬 File video</strong><br>
+          <b style="color:#e2e8f0">.mp4</b> – formato universale, buona qualità con file compatti. Standard per web e smartphone.<br>
+          <b style="color:#e2e8f0">.avi</b> – vecchio formato Microsoft, file grandi, compatibilità alta.<br>
+          <b style="color:#e2e8f0">.mkv</b> – contenitore flessibile, supporta più tracce audio e sottotitoli.<br>
+          <b style="color:#e2e8f0">.mov</b> – formato Apple QuickTime, alta qualità.<br><br>
+          <strong style="color:#10b981">🗜️ Archivi compressi</strong><br>
+          <b style="color:#e2e8f0">.zip</b> – standard universale, supportato nativamente da Windows e macOS.<br>
+          <b style="color:#e2e8f0">.rar</b> – compressione migliore, richiede WinRAR o 7-Zip.<br>
+          <b style="color:#e2e8f0">.7z</b> – compressione superiore, open source.<br><br>
+          <strong style="color:#10b981">💻 File di sistema</strong><br>
+          <b style="color:#e2e8f0">.exe</b> – programma eseguibile Windows (attenzione: può contenere virus).<br>
+          <b style="color:#e2e8f0">.dmg</b> – pacchetto di installazione macOS.<br>
+          <b style="color:#e2e8f0">.apk</b> – pacchetto di installazione Android.
+        </div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Lossy vs lossless: differenza tra JPEG e PNG</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Lossy (con perdita): la compressione elimina dati permanentemente per ridurre le dimensioni. Il JPEG è lossy: ogni salvataggio degrada leggermente la qualità. Lossless (senza perdita): la compressione riduce le dimensioni ma recupera tutti i dati originali. Il PNG è lossless: qualità identica all'originale, supporta la trasparenza, ma file più grandi.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è la compressione file? (.zip, .rar)</span><span class="arrow">▶</span></div>
+        <div class="know-ans">La compressione file riduce le dimensioni di uno o più file raggruppandoli in un archivio. .zip è il formato standard supportato nativamente da Windows e macOS. .rar offre compressione migliore ma richiede software aggiuntivo (WinRAR). Utile per inviare molti file via email o risparmiare spazio di archiviazione.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è il backup e perché è importante?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il backup è una copia di sicurezza dei dati salvata in una posizione separata (cloud, disco esterno, chiavetta). Protegge dalla perdita di dati causata da guasti hardware, malware (ransomware), cancellazioni accidentali. La regola 3-2-1: 3 copie dei dati, su 2 supporti diversi, di cui 1 fuori sede (cloud).</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Collaborazione in cloud: come funziona?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">I servizi cloud (Google Drive, OneDrive, Dropbox) permettono di archiviare file online e condividerli con altri. Più persone possono modificare lo stesso documento contemporaneamente (co-editing in tempo reale). Le modifiche sono salvate automaticamente e la cronologia permette di recuperare versioni precedenti.</div>
+      </div>
+    </div>
+
+    <!-- SICUREZZA -->
+    <div class="card c-amber">
+      <h3>🔐 Sicurezza Informatica</h3>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Caratteristiche di una password sicura</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Una password sicura deve essere: lunga almeno 12 caratteri, contenere maiuscole, minuscole, numeri e simboli, non essere una parola di dizionario o dato personale, diversa per ogni account. I gestori di password (Bitwarden, 1Password) generano e memorizzano password complesse in modo sicuro. Mai scrivere password su carta o condividerle.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è l'autenticazione a due fattori (2FA)?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il 2FA richiede due prove di identità separate per accedere a un account. I tre fattori possibili: qualcosa che SAI (password), qualcosa che HAI (smartphone per codice SMS o app autenticatore), qualcosa che SEI (impronta digitale, riconoscimento facciale). Anche se un hacker ruba la password, senza il secondo fattore non può accedere.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Come riconoscere un attacco di phishing?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Segnali tipici del phishing: mittente sospetto (dominio diverso dall'originale), tono urgente ("agisci subito o il tuo account sarà bloccato"), link che puntano a URL diversi dalla fonte indicata (passa il mouse sul link), errori grammaticali e ortografici, richiesta di password o dati bancari via email. Non cliccare mai su link sospetti.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Tipi di malware: virus, ransomware, spyware</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Virus: si replica e infetta altri file, rallenta il sistema. Ransomware: cifra i file della vittima e chiede un riscatto per restituirli. Spyware: spia le attività dell'utente (tasti premuti, siti visitati) e invia i dati a terzi. Trojan: si nasconde in software apparentemente legittimo. Adware: mostra pubblicità indesiderata. Worm: si diffonde autonomamente nella rete.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è una VPN e a cosa serve?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Una VPN (Virtual Private Network) crea un tunnel cifrato tra il dispositivo e un server remoto, nascondendo l'indirizzo IP reale e proteggendo il traffico da intercettazioni. Utile su reti Wi-Fi pubbliche (bar, aeroporti), per accedere a risorse aziendali da remoto e per maggiore privacy online. Non garantisce l'anonimato completo.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Antivirus e firewall: cosa fanno?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Antivirus: software che scansiona file e processi alla ricerca di malware noti, li mette in quarantena e li rimuove. Deve essere aggiornato frequentemente. Firewall: sistema di controllo del traffico di rete che blocca connessioni non autorizzate in entrata e in uscita. Il firewall può essere software (integrato nel SO) o hardware (nel router).</div>
+      </div>
+    </div>
+
+    <!-- DIRITTI DIGITALI -->
+    <div class="card c-red">
+      <h3>⚖️ Diritti Digitali e Legalità</h3>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è il copyright e come si applica online?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il copyright (©) è il diritto esclusivo dell'autore di riprodurre, distribuire, modificare e vendere un'opera creativa (testo, immagine, musica, video). Scatta automaticamente alla creazione dell'opera, senza bisogno di registrazione. Online vale lo stesso: scaricare o condividere senza autorizzazione file protetti è illegale. La citazione della fonte non basta per usare un'opera altrui.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Licenze Creative Commons: le principali</span><span class="arrow">▶</span></div>
+        <div class="know-ans">CC BY: uso libero citando l'autore. CC BY-SA: come CC BY ma le opere derivate devono avere la stessa licenza (ShareAlike). CC BY-NC: uso libero solo per scopi non commerciali (NonCommercial). CC BY-ND: uso libero ma senza modifiche (NoDerivatives). CC BY-NC-SA: non commerciale + stessa licenza. CC0: dominio pubblico, nessuna restrizione.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>GDPR: principi base e diritti dell'utente</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il GDPR (General Data Protection Regulation, 2018) è il regolamento UE sulla privacy. Principi: liceità, trasparenza, minimizzazione dei dati, esattezza, limitazione della conservazione. Diritti: accesso ai propri dati, rettifica, cancellazione (diritto all'oblio), portabilità, opposizione al trattamento. Le violazioni sono punite con sanzioni fino al 4% del fatturato globale.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è il cyberbullismo e come agire?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il cyberbullismo è l'uso di strumenti digitali (messaggi, social, video, giochi online) per molestare, minacciare o umiliare deliberatamente una persona in modo ripetuto. Come agire: non rispondere ai bulli, conservare le prove (screenshot), bloccare il bullo, parlare con un adulto di fiducia, segnalare la piattaforma e, nei casi gravi, la polizia postale. In Italia è prevista dalla legge 71/2017.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è la netiquette?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">La netiquette (net + etiquette) è l'insieme delle regole di comportamento educato e rispettoso online. Principi: rispettare gli altri utenti, non scrivere in maiuscolo (equivale a urlare), verificare le informazioni prima di condividerle, non spammare, rispettare la privacy altrui, non pubblicare foto di altri senza consenso, usare un linguaggio appropriato al contesto.</div>
+      </div>
+    </div>
+
+    <!-- IA E ALGORITMI -->
+    <div class="card c-pink">
+      <h3>🤖 IA e Algoritmi</h3>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è un algoritmo? Esempio concreto</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Un algoritmo è una sequenza finita di istruzioni ben definite e ordinate per risolvere un problema. Caratteristiche: finito (termina), non ambiguo, con input e output. Esempio concreto: la ricetta di una torta è un algoritmo culinario. In informatica: l'algoritmo di ordinamento di un elenco, il percorso del GPS, il suggerimento di amici su un social network.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Intelligenza Artificiale e Machine Learning</span><span class="arrow">▶</span></div>
+        <div class="know-ans">L'Intelligenza Artificiale (IA) è la capacità di sistemi informatici di svolgere compiti che richiederebbero intelligenza umana (ragionamento, apprendimento, riconoscimento). Il Machine Learning è una branca dell'IA: i sistemi imparano automaticamente dai dati senza essere programmati esplicitamente per ogni caso. Esempio: i filtri antispam imparano a riconoscere le email indesiderate.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>IA generativa: opportunità e rischi</span><span class="arrow">▶</span></div>
+        <div class="know-ans">L'IA generativa (ChatGPT, DALL-E, Gemini) crea contenuti originali: testi, immagini, audio, video. Opportunità: supporto allo studio, creatività, automazione di compiti ripetitivi. Rischi: disinformazione, deepfake (contenuti falsi realistici), plagio, bias nei dati di addestramento, sostituire il pensiero critico. È fondamentale verificare sempre le informazioni prodotte dall'IA.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è la filter bubble (bolla informativa)?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">La filter bubble è il fenomeno per cui gli algoritmi di social media e motori di ricerca personalizzano i contenuti in base alle preferenze passate dell'utente, creando una "bolla" in cui si vedono quasi solo informazioni che confermano le proprie opinioni. Rischi: polarizzazione, mancanza di punti di vista alternativi, difficoltà a valutare criticamente le informazioni.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è il bias algoritmico?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il bias algoritmico è un errore sistematico in un algoritmo che produce risultati ingiusti o discriminatori verso certi gruppi. Nasce dai dati di addestramento che riflettono pregiudizi umani. Esempio: un algoritmo per la selezione del personale addestrato su curricula storici può discriminare le donne. Il bias può essere di genere, razziale, socioeconomico o culturale.</div>
+      </div>
+    </div>
+
+    <!-- DATI E INFORMAZIONI -->
+    <div class="card c-cyan">
+      <h3>📊 Dati e Informazioni</h3>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Bit, byte, KB, MB, GB, TB: come si convertono?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">1 byte = 8 bit (il bit è 0 o 1, il byte è la unità base). 1 KB (kilobyte) = 1.024 byte. 1 MB (megabyte) = 1.024 KB. 1 GB (gigabyte) = 1.024 MB. 1 TB (terabyte) = 1.024 GB. Esempi pratici: una foto media ≈ 3-5 MB; un film HD ≈ 4-8 GB; un SSD economico ≈ 256 GB o 512 GB.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Come valutare l'attendibilità di una fonte online?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">CRAAP test: Currency (aggiornamento), Relevance (pertinenza), Authority (chi è l'autore? ha competenze?), Accuracy (i dati sono verificabili?), Purpose (scopo: informare, vendere, persuadere?). Dominio affidabile: .gov (governo), .edu (università), .org (organizzazioni). Verifica: controlla la notizia su almeno 3 fonti diverse e indipendenti.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è un database? Record e campo</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Un database è una raccolta organizzata di dati strutturati, gestita da un DBMS (es. MySQL). Una tabella è organizzata in righe (record) e colonne (campi). Record: una singola voce (es. un alunno). Campo: un attributo del record (es. nome, cognome, voto). Esempi quotidiani di database: rubrica telefonica, catalogo biblioteca, registro scolastico.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Come si legge e interpreta un grafico?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Grafico a barre: confronta quantità tra categorie diverse. Grafico a torta/settori: mostra le parti di un intero (percentuali). Grafico lineare: mostra l'andamento nel tempo. Elementi da leggere sempre: titolo, etichette degli assi (x e y), unità di misura, legenda, fonte dei dati. Attenzione: l'asse y che non parte da zero può ingannare visivamente.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cosa sono gli open data?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Gli open data sono dati resi pubblicamente disponibili da enti governativi, organizzazioni o aziende, liberamente accessibili, riutilizzabili e ridistribuibili. Esempi: dati ISTAT, dati meteorologici, orari dei trasporti pubblici, bilanci comunali. Promuovono trasparenza, ricerca e innovazione. In Italia il portale principale è dati.gov.it.</div>
+      </div>
+    </div>
+
+    <!-- CITTADINANZA DIGITALE -->
+    <div class="card c-green">
+      <h3>📱 Cittadinanza Digitale</h3>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Identità digitale e reputazione online</span><span class="arrow">▶</span></div>
+        <div class="know-ans">L'identità digitale è l'insieme delle informazioni che ci rappresentano online: profili social, foto, commenti, acquisti, iscrizioni. La reputazione online è l'immagine che gli altri hanno di noi in base a questi dati. È difficile da cancellare: datori di lavoro e università spesso cercano i candidati online. Gestire con cura cosa si pubblica è fondamentale.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è il digital footprint (impronta digitale)?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il digital footprint è la traccia permanente lasciata dalle nostre attività online: post, like, ricerche, acquisti, app installate, geolocalizzazione. Può essere attiva (ciò che pubblichiamo noi) o passiva (dati raccolti automaticamente da siti e app). Aziende e inserzionisti usano questi dati per profilare gli utenti e mostrare pubblicità mirata.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Cos'è il digital divide e come ridurlo?</span><span class="arrow">▶</span></div>
+        <div class="know-ans">Il digital divide è il divario tra chi ha accesso alle tecnologie digitali e chi ne è escluso, a causa di fattori economici, geografici, generazionali o culturali. Conseguenze: esclusione sociale, minori opportunità lavorative e formative. Come ridurlo: politiche pubbliche di infrastruttura (fibra ottica nelle aree rurali), dispositivi a basso costo, programmi di alfabetizzazione digitale.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Uso critico dei social media</span><span class="arrow">▶</span></div>
+        <div class="know-ans">I social media possono influenzare opinioni e comportamenti tramite algoritmi di raccomandazione, pubblicità mirata e dinamiche di gruppo (like, follower). Uso critico significa: verificare le notizie prima di condividerle, riconoscere i contenuti sponsorizzati, gestire la privacy nelle impostazioni, limitare il tempo di utilizzo, non confrontarsi negativamente con le rappresentazioni idealizzate degli altri.</div>
+      </div>
+      <div class="know-item">
+        <div class="know-q" onclick="toggleKnow(this)"><span>Accessibilità digitale: cos'è e perché conta</span><span class="arrow">▶</span></div>
+        <div class="know-ans">L'accessibilità digitale garantisce che siti, app e contenuti digitali siano fruibili anche da persone con disabilità visive, uditive, motorie o cognitive. Strumenti: lettori di schermo (screen reader) per non vedenti, sottotitoli per non udenti, alto contrasto per ipovedenti, navigazione da tastiera per chi non usa il mouse. Le linee guida internazionali sono le WCAG (Web Content Accessibility Guidelines).</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CHECKLIST ===== -->
+<section class="section" id="checklist">
+  <div class="sec-title"><div class="icon">✅</div> Checklist di Preparazione</div>
+
+  <div class="progress-label" id="prog-label">0 / 24 completati</div>
+  <div class="progress-wrap"><div class="progress-bar" id="prog-bar" style="width:0%"></div></div>
+
+  <ul class="checklist" id="checklist">
+    <li onclick="toggleCheck(this)"><div class="check"></div> Conosco le 5 aree del DigComp 2.2 e so fare esempi per ognuna</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So spiegare la differenza tra HTTP e HTTPS</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So cos'è un indirizzo IP e a cosa serve il DNS</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> Distinguo hardware da software e conosco i componenti principali del PC</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> Conosco le principali estensioni dei file e i rispettivi formati</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So creare una password sicura e conosco il concetto di 2FA</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So riconoscere un'email di phishing</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> Conosco i tipi di malware (virus, ransomware, spyware…)</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So cosa sono cookie, cache e navigazione in incognito</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> Conosco il GDPR nei principi base (consenso, dati personali, diritto all'oblio)</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So distinguere le licenze Creative Commons principali</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So cosa si intende per copyright e plagio digitale</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> Conosco la differenza tra software open source e proprietario</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So cos'è un algoritmo e so fare un esempio concreto</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> Conosco i concetti base dell'intelligenza artificiale e del machine learning</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So spiegare cos'è una bolla informativa (filter bubble)</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So valutare l'attendibilità di una fonte online</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> Conosco bit, byte, KB, MB, GB e so convertire tra loro</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So spiegare cos'è il cloud computing e fare esempi di servizi cloud</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> Conosco la definizione di cyberbullismo e le azioni da intraprendere</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So cos'è l'impronta digitale (digital footprint)</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> So interpretare un grafico (a barre, a torta, lineare)</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> Conosco la differenza tra rete LAN, WAN e Internet</li>
+    <li onclick="toggleCheck(this)"><div class="check"></div> Conosco il concetto di accessibilità digitale e digital divide</li>
+  </ul>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="section" id="quiz">
+  <div class="sec-title"><div class="icon">🎯</div> Quiz – Domande in stile INVALSI</div>
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Le domande seguenti sono basate sugli <strong style="color:var(--text)">esempi ufficiali INVALSI Grado 10</strong> pubblicati il 14.03.2025. Per ogni domanda è indicata l'area DigComp, la dimensione e il livello di padronanza.</p>
+  <div class="quiz-score" id="quiz-score">Punteggio: 0 / 0 (su 12 domande)</div>
+
+  <div id="quiz-container"></div>
+</section>
+
+<!-- ===== STRATEGIE ===== -->
+<section class="section" id="strategie">
+  <div class="sec-title"><div class="icon">🧠</div> Strategie per Superare la Prova</div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-cyan">PRIMA DELLA PROVA</span> Come studiare</h3>
+    <ul class="tip-list">
+      <li>Studia per aree tematiche (DigComp), non in modo dispersivo</li>
+      <li>Fai flashcard con termini tecnici + definizione breve</li>
+      <li>Allena la comprensione del testo: le domande INVALSI descrivono scenari, devi capire il contesto</li>
+      <li>Esercitati con quiz online INVALSI degli anni precedenti (disponibili su invalsi.it)</li>
+      <li>Ripassi brevi ma frequenti (20 min al giorno) sono più efficaci di lunghe sessioni</li>
+    </ul>
+  </div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-green">DURANTE LA PROVA</span> Gestione del tempo e metodo</h3>
+    <ul class="tip-list">
+      <li>Leggi l'intero testo / scenario proposto prima di rispondere</li>
+      <li>Nelle domande a scelta multipla elimina subito le risposte palesemente errate</li>
+      <li>Se non sei sicuro, segna la domanda e torna dopo: non perdere tempo su una singola domanda</li>
+      <li>Nelle domande di abbinamento / ordinamento: inizia da ciò che conosci con certezza</li>
+      <li>Nelle domande a risposta aperta breve: usa termini tecnici corretti, sii conciso</li>
+      <li>Controlla sempre le risposte se rimane tempo</li>
+    </ul>
+  </div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-amber">TIPI DI DOMANDA</span> Come riconoscerli e affrontarli</h3>
+    <ul class="tip-list">
+      <li><strong style="color:var(--text)">Scelta multipla semplice</strong>: un'unica risposta corretta – elimina per esclusione</li>
+      <li><strong style="color:var(--text)">Risposta multipla</strong>: più risposte corrette – attenzione a non tralasciarne nessuna</li>
+      <li><strong style="color:var(--text)">Vero/Falso</strong>: leggi con attenzione le negazioni ("non è corretto che...")</li>
+      <li><strong style="color:var(--text)">Abbinamento</strong>: associa prima quelli certi, poi deduci i rimanenti</li>
+      <li><strong style="color:var(--text)">Ordinamento</strong>: cerca la logica sequenziale (es. fasi di un processo)</li>
+      <li><strong style="color:var(--text)">Completamento</strong>: usa i termini tecnici del dominio</li>
+      <li><strong style="color:var(--text)">Scenario pratico</strong>: ragiona su cosa faresti in quella situazione reale</li>
+    </ul>
+  </div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-violet">ERRORI COMUNI</span> Da evitare</h3>
+    <ul class="tip-list">
+      <li>Confondere browser (Chrome, Firefox) con motore di ricerca (Google, Bing)</li>
+      <li>Confondere RAM (memoria temporanea) con memoria di massa (SSD, HDD)</li>
+      <li>Pensare che HTTPS garantisca che il sito sia affidabile (garantisce solo la cifratura)</li>
+      <li>Credere che la modalità incognito renda anonimi su Internet</li>
+      <li>Confondere copyright con licenza Creative Commons</li>
+      <li>Dimenticare che il GDPR vale solo nell'Unione Europea</li>
+      <li>Sottovalutare le domande "etiche" su privacy, cyberbullismo e benessere digitale</li>
+      <li>Confondere disinformazione (intenzionale) con misinformazione (involontaria)</li>
+      <li>Credere che hacker = criminale: nel senso originario indica un esperto; il criminale si chiama cracker</li>
+      <li>Confondere GB (spazio di archiviazione) con Mbps (velocità di connessione)</li>
+    </ul>
+  </div>
+
+  <!-- STRATEGIE GENERALI DI RISPOSTA per area -->
+  <div class="sec-title" style="margin-top:2rem;font-size:1.1rem;"><div class="icon" style="background:var(--accent2)">🎯</div> Strategie Generali di Risposta per Area</div>
+  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">Per ogni area DigComp, la risposta corretta segue sempre una logica specifica. Impara a riconoscerla.</p>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-cyan">AREA 1</span> Alfabetizzazione su informazioni e dati</h3>
+    <ul class="tip-list">
+      <li><strong style="color:var(--text)">Regola d'oro:</strong> la risposta corretta è sempre quella che mostra <em>intenzione di raffinare la ricerca</em>, privilegiando fonti istituzionali o scientifiche e controllando più fonti indipendenti</li>
+      <li>Se una risposta dice "usa il primo risultato di Google" → è sempre sbagliata</li>
+      <li>Se una risposta dice "verifica su più fonti" → è quasi sempre quella giusta</li>
+      <li>Il dominio <strong style="color:#00d4ff">.gov.it</strong> è riservato agli enti governativi: è l'indicatore più affidabile di autenticità istituzionale in un URL</li>
+      <li>La navigazione in incognito riduce la personalizzazione dei risultati, ma <strong style="color:var(--danger)">non rende anonimi</strong> su Internet</li>
+      <li>Distingui sempre: <strong style="color:var(--text)">disinformazione</strong> (falsa e intenzionale) vs <strong style="color:var(--text)">misinformazione</strong> (falsa ma involontaria) vs <strong style="color:var(--text)">mala-informazione</strong> (vera ma usata per danneggiare)</li>
+      <li>Nei quesiti sul backup: la risposta corretta è quella che mostra <em>controllo, prevenzione del rischio e riduzione della perdita di dati</em>, non la più rapida o comoda</li>
+    </ul>
+  </div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-violet">AREA 2</span> Comunicazione e collaborazione</h3>
+    <ul class="tip-list">
+      <li><strong style="color:var(--text)">Regola d'oro:</strong> la risposta corretta dimostra <em>attenzione alle conseguenze sociali</em> della comunicazione digitale e volontà di contribuire a un ambiente online sicuro e rispettoso</li>
+      <li>Nelle domande sulla collaborazione online: non concedere mai tutti i permessi per comodità – la risposta corretta mostra <em>controllo del processo collaborativo</em> (visualizzazione / commento / modifica in base al ruolo)</li>
+      <li>Condividere un link alla fonte è sempre più corretto che caricare direttamente un file protetto da copyright</li>
+      <li>Domande sulla netiquette: privilegia risposte che mostrano chiarezza comunicativa, rispetto e prevenzione dei conflitti; evitare maiuscole eccessive = urlare online</li>
+      <li>Per i servizi della PA: SPID e CIE sono le credenziali corrette per accedere ai servizi digitali governativi italiani</li>
+      <li>Comunicazione sincrona (chat, videocall) = in tempo reale; asincrona (email, documenti condivisi) = non simultanea</li>
+    </ul>
+  </div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-green">AREA 3</span> Creazione di contenuti digitali</h3>
+    <ul class="tip-list">
+      <li><strong style="color:var(--text)">Regola d'oro:</strong> la risposta corretta privilegia la <em>coerenza tra obiettivo, pubblico e strumento</em>, non la semplice conoscenza tecnica del programma</li>
+      <li>Un contenuto efficace non è la somma casuale di testi, immagini, audio e video: ogni elemento deve avere una funzione precisa nel messaggio</li>
+      <li>Nei quesiti su licenze CC: la risposta corretta è quella che mostra rispetto dei vincoli (BY = cita l'autore, NC = no uso commerciale, ND = no modifiche, SA = stessa licenza)</li>
+      <li>Convertire da PNG a JPEG <em>riduce</em> le dimensioni del file (lossy); rinominare il file <strong style="color:var(--danger)">non</strong> cambia le dimensioni</li>
+      <li>Un PDF editabile permette di compilare <em>campi predefiniti</em>, non di modificare liberamente tutto il documento</li>
+      <li>Accessibilità digitale: la risposta corretta rende il contenuto <em>comprensibile e inclusivo</em>, non solo esteticamente bello</li>
+      <li>Nei quesiti su coding/algoritmi: cerca la sequenza logica corretta; il debugging è la ricerca e correzione dell'errore in un algoritmo</li>
+    </ul>
+  </div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-amber">AREA 4</span> Sicurezza e benessere digitale</h3>
+    <ul class="tip-list">
+      <li><strong style="color:var(--text)">Regola d'oro:</strong> la risposta corretta mostra sempre un <em>approccio preventivo e multi-livello</em>, non reattivo o basato su una sola barriera</li>
+      <li>HTTPS garantisce <em>cifratura della connessione</em>, non che il sito sia affidabile o legittimo</li>
+      <li>Mai inviare immagini di carte di credito, codici PIN o dati bancari: è sempre una truffa, indipendentemente da come viene richiesta</li>
+      <li>Nei quesiti sui cookie: la risposta corretta è <em>personalizzare le preferenze</em>, accettando solo quelli tecnici/necessari</li>
+      <li>Password sicura: almeno 8-12 caratteri, maiuscole + minuscole + numeri + simboli, diversa per ogni account</li>
+      <li>Il 2FA (autenticazione a due fattori) è sempre preferibile alla sola password: aggiunge un livello di verifica essenziale</li>
+      <li>Nei quesiti su email sospette: segnala come spam, non rispondere, non cliccare allegati o link</li>
+      <li>Benessere digitale: le risposte corrette valorizzano uso equilibrato, pause regolari, ergonomia e prevenzione della dipendenza</li>
+      <li>Sostenibilità: smaltimento corretto (RAEE), riduzione dello streaming ad alta risoluzione non necessaria, uso responsabile dei dati = impronta ecologica digitale</li>
+    </ul>
+  </div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-cyan">AREA 5</span> Risoluzione di problemi</h3>
+    <ul class="tip-list">
+      <li><strong style="color:var(--text)">Regola d'oro:</strong> la risposta corretta mostra un <em>approccio metodico e razionale</em>, né passivo né invasivo – procedi per ipotesi prima di interventi drastici</li>
+      <li>Scegli lo strumento in base all'obiettivo: foglio di calcolo per dati numerici, presentazione per comunicazione visiva, elaboratore di testi per argomentazione</li>
+      <li>Uso creativo delle tecnologie: la risposta corretta valorizza l'uso <em>consapevole e finalizzato</em>, non meccanico o ripetitivo</li>
+      <li>Consapevolezza dei propri limiti: la risposta giusta mostra <em>atteggiamento proattivo e apertura all'apprendimento continuo</em>, non dipendenza da soluzioni esterne</li>
+      <li>Computer lento → potrebbe dipendere da RAM insufficiente; SSD è più reattivo di HDD</li>
+    </ul>
+  </div>
+
+  <!-- PIATTAFORMA TAO -->
+  <div class="sec-title" style="margin-top:2rem;font-size:1.1rem;"><div class="icon" style="background:var(--accent3)">🖥️</div> La Piattaforma TAO – Come funziona la prova</div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-green">FORMATO PROVA</span> Struttura e navigazione</h3>
+    <ul class="tip-list">
+      <li>La prova è erogata online in modalità <strong style="color:var(--text)">Computer Based Testing (CBT)</strong> sulla piattaforma TAO</li>
+      <li>Durata massima: <strong style="color:var(--accent)">60 minuti</strong></li>
+      <li>Puoi scorrere <strong style="color:var(--text)">avanti e indietro</strong> tra le domande: rispondi prima alle più immediate, contrassegna le difficili per tornare dopo</li>
+      <li><strong style="color:var(--text)">Scelta multipla / multipla complessa</strong> → una o più risposte corrette, oppure Vero/Falso su affermazioni</li>
+      <li><strong style="color:var(--text)">Drag and Drop</strong> → trascina elementi per classificarli o completare sequenze logiche</li>
+      <li><strong style="color:var(--text)">Hotspot</strong> → clicca su una parte specifica di un'immagine o interfaccia software (es. "clicca sul pulsante formula")</li>
+      <li><strong style="color:var(--text)">Simulazioni operative</strong> → esegui compiti in un ambiente software simulato (browser, suite di produttività)</li>
+      <li>La prova valuta non solo conoscenze teoriche, ma <em>abilità operative</em> applicate a scenari reali</li>
+    </ul>
+  </div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-amber">TECNICA</span> Come interpretare i quesiti INVALSI</h3>
+    <ul class="tip-list">
+      <li>I quesiti INVALSI presentano sempre uno <strong style="color:var(--text)">scenario di vita reale</strong>: leggi con attenzione il contesto prima di guardare le risposte</li>
+      <li>La risposta corretta è quasi sempre quella che mostra <em>comportamento responsabile, preventivo e consapevole</em>, non la più rapida o comoda</li>
+      <li>Diffida delle risposte che contengono parole assolute come "sempre", "mai", "tutti", "automaticamente": spesso sono false</li>
+      <li>Nei quesiti etici (privacy, cyberbullismo, sostenibilità): la risposta giusta privilegia <em>tutela delle persone, rispetto delle regole e prevenzione dei rischi</em></li>
+      <li>Nei quesiti tecnici: la risposta giusta mostra comprensione del <em>perché</em> uno strumento è più adatto, non solo del <em>come</em> si usa</li>
+      <li>Quando il contesto cambia, il concetto rimane lo stesso: allenati a <em>riconoscere il principio</em> anche in situazioni diverse da quelle studiate</li>
+      <li>Nei quesiti su fact-checking: la risposta corretta è quella che verifica tramite più fonti indipendenti, controlla l'URL e cerca conferme laterali</li>
+    </ul>
+  </div>
+
+  <div class="strategy-box">
+    <h3><span class="tag tag-green">FONTI UTILI</span> Per approfondire</h3>
+    <ul class="tip-list">
+      <li>invalsi.it – prove di riferimento e fascicoli degli anni precedenti</li>
+      <li>DigComp 2.2 – documento ufficiale JRC (disponibile in italiano)</li>
+      <li>Garante Privacy – sezione "giovani e scuola" per GDPR e privacy</li>
+      <li>Google Digital Training – corsi gratuiti sulle competenze digitali di base</li>
+      <li>Generazioni Connesse – materiali didattici su sicurezza e cittadinanza digitale</li>
+      <li>OER (Open Educational Resources) – risorse educative aperte liberamente riutilizzabili</li>
+      <li>Piattaforme MOOC (Coursera, edX) – corsi online per approfondire le competenze digitali</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== GLOSSARIO ===== -->
+<section class="section" id="glossario">
+  <div class="sec-title"><div class="icon">📖</div> Glossario Essenziale</div>
+
+  <div id="glossario-list"></div>
+</section>
+
+</main>
+
+<script>
+// ---- NAV ----
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+  document.querySelectorAll('nav button').forEach((b,i) => b.classList.remove('active'));
+  const ids = ['framework','conoscenze','checklist','quiz','strategie','glossario'];
+  document.querySelectorAll('nav button')[ids.indexOf(id)].classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ---- CONOSCENZE EXPAND ----
+function toggleKnow(el) {
+  const item = el.closest('.know-item');
+  item.classList.toggle('open');
+}
+
+// ---- CHECKLIST ----
+function toggleCheck(li) {
+  li.classList.toggle('done');
+  updateProgress();
+}
+function updateProgress() {
+  const all = document.querySelectorAll('#checklist li').length;
+  const done = document.querySelectorAll('#checklist li.done').length;
+  document.getElementById('prog-bar').style.width = (done/all*100) + '%';
+  document.getElementById('prog-label').textContent = `${done} / ${all} completati`;
+}
+
+// ---- QUIZ ----
+// Domande basate sugli esempi ufficiali INVALSI Grado 10 (pubblicati 14.03.2025)
+const questions = [
+  {
+    area: "Area 1 – Alfabetizzazione informazioni e dati",
+    dim: "1.2 – Valutare dati, informazioni e contenuti digitali",
+    livello: "Base",
+    q: "Stai cercando informazioni su Internet per un progetto scolastico. Qual è il modo migliore tra questi per assicurarti che i risultati che trovi siano affidabili?",
+    opts: [
+      "Confrontare le informazioni trovate su più fonti",
+      "Usare solo il primo link che compare nei risultati del motore di ricerca",
+      "Consultare solo siti web con una grafica accurata",
+      "Cercare informazioni esclusivamente su siti web che terminano con '.org'"
+    ],
+    correct: 0,
+    exp: "✅ Risposta A. Confrontare più fonti è il metodo corretto per verificare l'affidabilità delle informazioni online. Il primo risultato di Google potrebbe essere sponsorizzato o non il più accurato; la grafica non determina l'affidabilità; il dominio .org non garantisce correttezza (chiunque può registrarlo)."
+  },
+  {
+    area: "Area 1 – Alfabetizzazione informazioni e dati",
+    dim: "1.1 – Navigare, ricercare e filtrare dati",
+    livello: "Base",
+    q: "Osserva queste due schermate di un motore di ricerca: nella prima (Immagine 1) l'utente è loggato con il proprio account, nella seconda (Immagine 2) non è loggato. Quale delle due pagine dovrà usare Stefania per ottenere risultati maggiormente personalizzati?",
+    opts: [
+      "La pagina indicata con il numero 1 (utente loggato)",
+      "La pagina indicata con il numero 2 (utente non loggato)",
+      "I risultati prodotti saranno identici tra le due pagine",
+      "Non è possibile stabilirlo prima di vedere i risultati"
+    ],
+    correct: 0,
+    exp: "✅ Risposta A. Quando si è loggati con il proprio account, il motore di ricerca utilizza la cronologia, le preferenze e il profilo dell'utente per personalizzare i risultati tramite algoritmi di IA. Senza login, la personalizzazione è molto ridotta."
+  },
+  {
+    area: "Area 1 – Alfabetizzazione informazioni e dati",
+    dim: "1.1 – Navigare, ricercare e filtrare dati",
+    livello: "Intermedio",
+    q: "Quale delle seguenti affermazioni è corretta quando si utilizza un motore di ricerca per trovare informazioni online?",
+    opts: [
+      "Tutti i contenuti trovati nei risultati di ricerca sono sempre gratuiti e accessibili a chiunque",
+      "I contenuti premium nei risultati di ricerca sono automaticamente sbloccati se si utilizza un browser di ultima generazione",
+      "I risultati di ricerca mostrano solo contenuti di dominio pubblico che non richiedono pagamento",
+      "Alcuni contenuti nei risultati di ricerca potrebbero richiedere un pagamento o l'iscrizione a un servizio per poter essere visualizzati"
+    ],
+    correct: 3,
+    exp: "✅ Risposta D. Non tutti i contenuti online sono gratuiti: articoli di giornale, articoli scientifici, musica, film e altri contenuti possono richiedere un abbonamento o un pagamento anche se compaiono nei risultati di ricerca."
+  },
+  {
+    area: "Area 1 – Alfabetizzazione informazioni e dati",
+    dim: "1.1 – Navigare, ricercare e filtrare dati",
+    livello: "Avanzato",
+    q: "Stai cercando informazioni su un motore di ricerca per un progetto scolastico. Noti che i risultati forniti sono influenzati dalle tue ricerche precedenti. Quale di queste azioni è la più efficace per ottenere risultati meno personalizzati?",
+    opts: [
+      "Utilizzare un'altra rete wi-fi",
+      "Cercare un minor numero di parole chiave",
+      "Modificare la lingua del browser",
+      "Usare la modalità di navigazione in incognito"
+    ],
+    correct: 3,
+    exp: "✅ Risposta D. La navigazione in incognito non salva la cronologia né usa i cookie precedenti, riducendo la personalizzazione dei risultati basata sul profilo utente. Cambiare rete wi-fi non elimina il profilo Google; cambiare lingua altera i risultati senza ridurre la personalizzazione."
+  },
+  {
+    area: "Area 1 – Alfabetizzazione informazioni e dati",
+    dim: "1.1 – Navigare, ricercare e filtrare dati",
+    livello: "Intermedio",
+    q: "Per un progetto scolastico hai fatto una ricerca su Google riguardante i rapporti tra Francia e Inghilterra dal Medioevo alla Prima Guerra Mondiale. Quale tra i seguenti elementi incide sull'ordine dei risultati che vedi nella pagina?",
+    opts: [
+      "I consigli forniti dagli altri utenti",
+      "Le raccomandazioni dall'Associazione Nazionale Giornalisti",
+      "I pagamenti per apparire per primi",
+      "Il numero di link da altri siti che portano a quella pagina web"
+    ],
+    correct: 3,
+    exp: "✅ Risposta D. Uno dei fattori principali dell'algoritmo di Google per il posizionamento (ranking) è il numero di link da altri siti che puntano a una pagina (backlink): più link di qualità riceve, più la pagina è considerata autorevole. I risultati sponsorizzati sono pagamenti per apparire come annunci, non per il ranking organico."
+  },
+  {
+    area: "Area 1 – Alfabetizzazione informazioni e dati",
+    dim: "1.2 – Valutare dati, informazioni e contenuti digitali",
+    livello: "Avanzato",
+    q: "Hai trovato un documento su Internet. Quale elemento ti conferma con maggiore certezza che si tratta di un documento ministeriale autentico?",
+    opts: [
+      "Il logo che compare sul documento",
+      "La sigla numerica nel nome del file",
+      "Il dominio di secondo livello '.gov.it' nell'URL",
+      "La dicitura 'trasparenza_valutazione_merito' nel percorso URL"
+    ],
+    correct: 2,
+    exp: "✅ Risposta C. Il dominio '.gov.it' è riservato esclusivamente agli enti governativi italiani e non può essere registrato da privati. Un logo può essere copiato da chiunque, la sigla nel nome file non è verificabile, e il percorso URL può essere falsificato su qualsiasi sito."
+  },
+  {
+    area: "Area 2 – Comunicazione e collaborazione",
+    dim: "2.1 – Interagire con gli altri attraverso le tecnologie",
+    livello: "Base",
+    q: "Perché i social network sono gratuiti per gli utenti?",
+    opts: [
+      "Perché ricavano denaro vendendo spazi pubblicitari personalizzati in base ai dati degli utenti",
+      "Perché guadagnano dalle inserzioni degli utenti premium",
+      "Perché l'autorità di gestione di Internet (ICANN) riconosce un compenso a ogni click",
+      "Perché le aziende che li gestiscono ricevono finanziamenti dai governi"
+    ],
+    correct: 0,
+    exp: "✅ Risposta A. I social network sono gratuiti perché il loro modello di business si basa sulla raccolta dei dati degli utenti (comportamenti, preferenze, interazioni) per vendere spazi pubblicitari altamente personalizzati agli inserzionisti."
+  },
+  {
+    area: "Area 2 – Comunicazione e collaborazione",
+    dim: "2.2 – Condividere informazioni attraverso le tecnologie digitali",
+    livello: "Base",
+    q: "Hai ricevuto una foto in un'app di messaggistica. Accanto alla foto compare un simbolo con un cerchio e un numero 1. Quale tra queste è la risposta corretta? Quel simbolo indica che la foto:",
+    opts: [
+      "può essere visualizzata solo una volta",
+      "scomparirà dopo un giorno",
+      "è stata taggata come urgente da chi l'ha mandata",
+      "è la prima di una serie di foto che vengono inviate"
+    ],
+    correct: 0,
+    exp: "✅ Risposta A. Il simbolo con il cerchio e il numero 1 nelle app di messaggistica (come WhatsApp) indica che il contenuto può essere visualizzato una sola volta: dopo la prima apertura, la foto o il video scompare e non può essere rivisto. È una funzione per limitare la condivisione dei contenuti."
+  },
+  {
+    area: "Area 2 – Comunicazione e collaborazione",
+    dim: "2.1 – Interagire con gli altri attraverso le tecnologie",
+    livello: "Intermedio",
+    q: "Devi inserire più destinatari in una e-mail. Qual è la differenza tra i campi Cc e Ccn?",
+    opts: [
+      "Con Cc i destinatari sono nascosti, mentre con Ccn sono visibili a tutti",
+      "Con Cc i destinatari ricevono una copia modificabile dell'e-mail, mentre con Ccn ricevono una copia in sola lettura",
+      "Con Cc i destinatari sono visibili a tutti, mentre con Ccn sono nascosti",
+      "Con Cc l'allegato è visibile a tutti i destinatari, mentre Ccn i destinatari non vedono l'allegato"
+    ],
+    correct: 2,
+    exp: "✅ Risposta C. Cc (Copia Conoscenza) rende visibili a tutti i destinatari gli indirizzi email degli altri riceventi. Ccn (Copia Conoscenza Nascosta) nasconde gli indirizzi: ogni destinatario non sa chi altro ha ricevuto l'email. Ccn è utile per proteggere la privacy dei destinatari."
+  },
+  {
+    area: "Area 2 – Comunicazione e collaborazione",
+    dim: "2.4 – Collaborare attraverso le tecnologie digitali",
+    livello: "Intermedio",
+    q: "Stai partecipando a una videochiamata. Compare una finestra pop-up con la scritta 'Condividi lavagna' e un campo per inserire contatti, con l'opzione 'Copia link' in basso. A cosa serve questa finestra pop-up?",
+    opts: [
+      "A condividere con i partecipanti il link per collaborare in tempo reale alla lavagna comune",
+      "A condividere un documento su Google Drive con gli altri partecipanti alla riunione",
+      "A condividere il link per invitare nuovi utenti alla riunione",
+      "A condividere con i partecipanti il link per rivedere la registrazione della riunione"
+    ],
+    correct: 0,
+    exp: "✅ Risposta A. La finestra pop-up 'Condividi lavagna' con l'opzione 'Copia link' serve a condividere con i partecipanti il link per accedere e collaborare in tempo reale sulla lavagna digitale condivisa, strumento tipico delle videoconferenze per la co-creazione di contenuti."
+  },
+  {
+    area: "Area 2 – Comunicazione e collaborazione",
+    dim: "2.1 – Interagire con gli altri attraverso le tecnologie",
+    livello: "Avanzato",
+    q: "Come vengono spartiti i proventi dei regali virtuali su Instagram e TikTok?",
+    opts: [
+      "Il creator riceve il 100% dell'importo inviato dagli utenti",
+      "Le piattaforme trattengono una quota e il resto viene accreditato al creator",
+      "I regali virtuali non hanno alcun valore economico per il creator",
+      "I proventi vengono distribuiti equamente tra tutti i creator della piattaforma"
+    ],
+    correct: 1,
+    exp: "✅ Risposta B. Le piattaforme digitali trattengono una percentuale dei proventi dei regali virtuali (spesso tra il 30% e il 50%) e accreditano la quota rimanente al creator. Questo è il modello economico della monetizzazione tramite regali virtuali."
+  },
+  {
+    area: "Area 3 – Creazione di contenuti digitali",
+    dim: "3.2 – Integrare e rielaborare contenuti digitali",
+    livello: "Base",
+    q: "Un lungo rapporto di ricerca contiene tante tabelle con numerosi dati. Con quale di questi strumenti si ottengono più rapidamente una serie di grafici relativi a quelle tabelle?",
+    opts: [
+      "Un foglio di calcolo (ad esempio, Microsoft Excel)",
+      "Un programma di intelligenza artificiale (IA) generativa (ad esempio, ChatGPT)",
+      "Un programma di progettazione grafica (ad esempio, Canva)",
+      "Un motore di ricerca (ad esempio, Microsoft Edge)"
+    ],
+    correct: 1,
+    exp: "✅ Risposta B. Un programma di IA generativa come ChatGPT può analizzare automaticamente i dati nelle tabelle e generare grafici in modo molto più rapido rispetto a un foglio di calcolo, che richiederebbe di inserire e configurare manualmente ogni grafico. Un programma grafico non elabora dati; un motore di ricerca non crea grafici."
+  },
+  {
+    area: "Area 3 – Creazione di contenuti digitali",
+    dim: "3.2 – Integrare e rielaborare contenuti digitali",
+    livello: "Base",
+    q: "Vorresti modificare un'immagine con Paint in modo da ottenere solo il particolare della testa di un pappagallo. Quale degli seguenti strumenti devi cercare nella barra degli strumenti di Paint?",
+    opts: [
+      "Ritaglia",
+      "Ridimensiona",
+      "Seleziona",
+      "Converti"
+    ],
+    correct: 0,
+    exp: "✅ Risposta A. Lo strumento 'Ritaglia' (Crop) in Paint permette di selezionare e mantenere solo la parte dell'immagine desiderata, eliminando il resto. 'Ridimensiona' modifica le dimensioni dell'intera immagine; 'Seleziona' seleziona un'area senza ritagliare; 'Converti' non è una funzione standard di Paint."
+  },
+  {
+    area: "Area 3 – Creazione di contenuti digitali",
+    dim: "3.3 – Copyright e licenze",
+    livello: "Intermedio",
+    q: "Hai creato una poesia utilizzando un servizio di intelligenza artificiale (IA) generativa. Di chi è il testo finale?",
+    opts: [
+      "Di tua proprietà e ne puoi fare ciò che vuoi",
+      "Di proprietà della società che eroga il servizio",
+      "Di tua proprietà ma lo puoi usare solo citando il servizio",
+      "Di proprietà della società che eroga il servizio solo se la versione è gratuita"
+    ],
+    correct: 0,
+    exp: "✅ Risposta A. Secondo le condizioni d'uso della maggior parte dei servizi di IA generativa (es. ChatGPT, Gemini), i contenuti creati dall'utente tramite il servizio appartengono all'utente stesso, che ne può fare libero uso. Tuttavia è importante leggere sempre i termini specifici del servizio utilizzato."
+  },
+  {
+    area: "Area 3 – Creazione di contenuti digitali",
+    dim: "3.1 – Sviluppare contenuti digitali",
+    livello: "Intermedio",
+    q: "Vuoi inviare ai tuoi amici una e-mail allegando un'immagine, ma il file è troppo pesante. Cosa puoi fare per ridurre il peso dell'immagine senza perderne troppo in definizione?",
+    opts: [
+      "Copiare e incollare l'immagine in un file di testo (es. Microsoft Word)",
+      "Ritagliare l'immagine utilizzando un software (es. Paint)",
+      "Cambiare il formato dell'immagine da png a jpeg",
+      "Rinominare il file dell'immagine"
+    ],
+    correct: 2,
+    exp: "✅ Risposta C. Convertire un'immagine da PNG (lossless, file più grande) a JPEG (lossy, file più piccolo) riduce significativamente le dimensioni mantenendo una qualità accettabile. Rinominare il file non cambia le dimensioni; ritagliare cambia il contenuto; incollare in Word aumenta le dimensioni."
+  },
+  {
+    area: "Area 3 – Creazione di contenuti digitali",
+    dim: "3.1 – Sviluppare contenuti digitali",
+    livello: "Avanzato",
+    q: "Quale tra le seguenti affermazioni riguardanti i file in PDF editabili è corretta?",
+    opts: [
+      "Un PDF editabile consente di modificare il documento inserendo testo e dati senza limitazioni",
+      "Tutti i PDF possono essere modificati direttamente senza bisogno di strumenti aggiuntivi",
+      "Un PDF editabile è un file in formato .pdf protetto da password",
+      "Un PDF editabile permette agli utenti di compilare alcuni campi predefiniti senza modificare il resto del file"
+    ],
+    correct: 3,
+    exp: "✅ Risposta D. Un PDF editabile (o PDF con modulo) contiene campi predefiniti che l'utente può compilare (es. nome, data, firma), ma non permette di modificare liberamente il testo o la struttura del documento. È diverso da un PDF completamente modificabile che richiede software specifici come Adobe Acrobat."
+  },
+  {
+    area: "Area 3 – Creazione di contenuti digitali",
+    dim: "3.1 – Sviluppare contenuti digitali",
+    livello: "Avanzato",
+    q: "Hai organizzato insieme ad alcuni compagni di classe tre eventi per la scuola. Vuoi ora creare un unico questionario per rilevare la soddisfazione di chi vi ha partecipato. In quale campo della schermata di Google Forms è corretto inserire i nomi dei tre eventi, per proporre una sola domanda?",
+    opts: [
+      "Nel campo 'Domanda'",
+      "Nel campo 'Righe'",
+      "Nel campo 'Colonne'",
+      "Nel campo 'Modulo senza titolo'"
+    ],
+    correct: 1,
+    exp: "✅ Risposta B. In Google Forms, quando si usa il tipo di domanda 'Griglia a scelta multipla', il campo 'Righe' è dove si inseriscono le voci su cui si vuole raccogliere valutazioni (in questo caso i tre eventi). Le colonne contengono i valori di risposta (es. scale di giudizio). Inserire gli eventi nelle righe permette di valutarli tutti con un'unica domanda."
+  },
+  {
+    area: "Area 4 – Sicurezza",
+    dim: "4.1 – Proteggere i dispositivi",
+    livello: "Base",
+    q: "Il tuo amico ti ha chiesto alcuni consigli sulla sicurezza della password. Quale tra queste è la password più sicura?",
+    opts: [
+      "12345678 (perché utilizza una sequenza numerica facile da ricordare)",
+      "CristoforoColombo (perché utilizza una conoscenza comune e nessun dato personale)",
+      "C4ff3N3ro! (perché utilizza una parola facile da ricordare variandone alcuni caratteri)",
+      "Mariorossi (perché utilizza il nome e il cognome dell'utente, così non si può dimenticare)"
+    ],
+    correct: 2,
+    exp: "✅ Risposta C. C4ff3N3ro! è la più sicura perché mescola maiuscole, minuscole, numeri e simboli, sostituendo alcune lettere con caratteri simili (leet speak). Le sequenze numeriche semplici (12345678) e i dati personali (nome, cognome) sono facilmente indovinabili o attaccabili con dizionari."
+  },
+  {
+    area: "Area 4 – Sicurezza",
+    dim: "4.1 – Proteggere i dispositivi",
+    livello: "Base",
+    q: "Quali tra le seguenti combinazioni di impostazioni del tuo smartphone è più adatta per continuare a navigare in Internet da un luogo in cui la sicurezza della connessione wi-fi è dubbia?",
+    opts: [
+      "Wi-Fi attivo, Bluetooth attivo, Modalità offline disattiva, dati cellulare attivi",
+      "Wi-Fi attivo, Bluetooth attivo, Rotazione auto attiva, dati cellulare attivi",
+      "Wi-Fi attivo, Bluetooth disattivo, Modalità offline attiva, Risparmio energetico attivo",
+      "Wi-Fi attivo, Bluetooth attivo, Modalità offline disattiva, Posizione attiva"
+    ],
+    correct: 2,
+    exp: "✅ Risposta C. Quando la rete Wi-Fi è di dubbia sicurezza, è opportuno disattivare il Bluetooth (riduce i rischi di attacchi via BT), attivare la Modalità offline/aereo per le funzioni non necessarie e ridurre le connessioni attive. Lasciare attivi Bluetooth, dati mobili e posizione aumenta la superficie di attacco e il consumo di dati."
+  },
+  {
+    area: "Area 4 – Sicurezza",
+    dim: "4.2 – Proteggere dati personali e privacy",
+    livello: "Intermedio",
+    q: "Durante la navigazione su un sito web compare una finestra che ti chiede di accettare i cookie. Vuoi proteggere la tua privacy ma continuare a utilizzare il sito. Quale tra queste è la scelta migliore?",
+    opts: [
+      "Accettare tutti i cookie per evitare interruzioni nella navigazione",
+      "Chiudere la finestra dei cookie, così nessun cookie verrà accettato",
+      "Accettare i cookie solo se vengono richiesti con insistenza",
+      "Modificare le preferenze dei cookie, limitandoli a quelli necessari per il funzionamento del sito"
+    ],
+    correct: 3,
+    exp: "✅ Risposta D. La scelta corretta è personalizzare le preferenze dei cookie, accettando solo quelli tecnici/necessari (indispensabili per il funzionamento del sito) e rifiutando quelli di profilazione e marketing. Accettare tutti i cookie significa consentire il tracciamento delle proprie attività per fini pubblicitari."
+  },
+  {
+    area: "Area 4 – Sicurezza",
+    dim: "4.1 – Proteggere i dispositivi",
+    livello: "Intermedio",
+    q: "Ricevi questa e-mail da un mittente che non conosci: 'Ciao Giulia, guarda le foto allegate. Non ci crederai!' con 4 file .png allegati. Quale tra queste azioni è più appropriata?",
+    opts: [
+      "Cliccare sulle foto per capire meglio di cosa si tratta",
+      "Segnalare l'e-mail come spam per evitare di ricevere ulteriori messaggi simili",
+      "Rispondere all'e-mail informando che hanno sbagliato destinatario",
+      "Inviare una e-mail di risposta chiedendo di essere eliminato dai contatti del mittente"
+    ],
+    correct: 1,
+    exp: "✅ Risposta B. Un'email da mittente sconosciuto con allegati e un messaggio generico è tipica di phishing o malware. Non bisogna aprire gli allegati né rispondere (rispondendo si conferma che l'indirizzo è attivo). La cosa corretta è segnalarla come spam, così il client di posta la filtrerà in futuro."
+  },
+  {
+    area: "Area 4 – Sicurezza",
+    dim: "4.2 – Proteggere dati personali e privacy",
+    livello: "Avanzato",
+    q: "Stai acquistando su una piattaforma online un videogioco usato. Il venditore ti chiede di inviargli l'immagine scannerizzata della carta di credito di un tuo familiare. Cosa è più opportuno fare?",
+    opts: [
+      "Non inviare l'immagine e fare una segnalazione agli amministratori della piattaforma",
+      "Scannerizzare la carta di credito, salvare il file come PDF protetto e poi inviare il documento",
+      "Fotografare la carta con lo smartphone, salvare il file e poi inviare l'immagine",
+      "Fotografare la carta con un'app che scannerizza i documenti e poi inviare l'immagine"
+    ],
+    correct: 0,
+    exp: "✅ Risposta A. Non bisogna mai inviare immagini di carte di credito, codici PIN o dati bancari a nessuno online: si tratta di una truffa. La risposta corretta è non inviare l'immagine e segnalare il comportamento agli amministratori della piattaforma, che possono bloccare l'utente malintenzionato."
+  }
+];
+
+let score = 0;
+let answered = 0;
+
+function buildQuiz() {
+  const c = document.getElementById('quiz-container');
+  questions.forEach((q, qi) => {
+    const lvlColor = q.livello === 'Base' ? '#10b981' : q.livello === 'Intermedio' ? '#f59e0b' : '#ec4899';
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    div.innerHTML = `
+      <div class="q-num">Domanda ${qi+1} di ${questions.length}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.7rem;">
+        <span class="tag" style="background:#dbeafe;color:#00d4ff">${q.area}</span>
+        <span class="tag" style="background:rgba(100,116,139,0.15);color:#94a3b8">${q.dim}</span>
+        <span class="tag" style="background:rgba(0,0,0,0.2);color:${lvlColor};border:1px solid ${lvlColor}40">⬤ ${q.livello}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      <div class="options" id="opts-${qi}">
+        ${q.opts.map((o,oi) => `
+          <div class="opt" onclick="answer(${qi},${oi})" id="opt-${qi}-${oi}">
+            <div class="letter">${'ABCD'[oi]}</div>${o}
+          </div>`).join('')}
+      </div>
+      <div class="explanation" id="exp-${qi}">${q.exp}</div>
+    `;
+    c.appendChild(div);
+  });
+}
+
+function answer(qi, chosen) {
+  const q = questions[qi];
+  const opts = document.querySelectorAll(`#opts-${qi} .opt`);
+  if (opts[0].classList.contains('correct') || opts[0].classList.contains('wrong') ||
+      [...opts].some(o => o.classList.contains('wrong'))) return;
+  opts.forEach(o => o.style.pointerEvents = 'none');
+  if (chosen === q.correct) {
+    opts[chosen].classList.add('correct');
+    score++;
+  } else {
+    opts[chosen].classList.add('wrong');
+    opts[q.correct].classList.add('correct');
+  }
+  document.getElementById(`exp-${qi}`).classList.add('show');
+  answered++;
+  document.getElementById('quiz-score').textContent = `Punteggio: ${score} / ${answered} (su ${questions.length} domande)`;
+}
+
+buildQuiz();
+
+// ---- GLOSSARIO ----
+const glossario = [
+  ["Algoritmo","Sequenza finita di istruzioni ben definite per risolvere un problema o eseguire un'operazione."],
+  ["Antivirus","Software che rileva, blocca e rimuove programmi malevoli (malware) da un dispositivo."],
+  ["Bandwidth (Banda)","Quantità di dati che possono essere trasmessi su una rete in un dato intervallo di tempo (es. Mbps)."],
+  ["Browser","Programma per navigare in Internet (es. Chrome, Firefox, Safari, Edge). Diverso dal motore di ricerca."],
+  ["Bug","Errore in un programma software che causa comportamenti imprevisti."],
+  ["Cache","Memoria temporanea che conserva dati usati di frequente per velocizzare i caricamenti."],
+  ["Cc / Ccn (email)","Cc (Copia Conoscenza): i destinatari sono visibili a tutti. Ccn (Copia Conoscenza Nascosta): i destinatari non vedono gli indirizzi degli altri riceventi. Ccn protegge la privacy dei destinatari."],
+  ["Cloud computing","Erogazione di servizi informatici (archiviazione, elaborazione, software) tramite Internet, senza hardware locale."],
+  ["Cookie","Piccolo file di testo salvato dal browser per ricordare preferenze o sessioni di un sito web. Esistono cookie tecnici (necessari) e cookie di profilazione (marketing)."],
+  ["Copyright","Diritto esclusivo dell'autore di riprodurre, distribuire o modificare un'opera creativa."],
+  ["CPU","Central Processing Unit: processore che esegue le istruzioni del computer."],
+  ["Creative Commons","Sistema di licenze che permette agli autori di condividere le proprie opere con condizioni specifiche (BY, SA, NC, ND)."],
+  ["Cyberbullismo","Atti di bullismo perpetrati tramite strumenti digitali (messaggi, social, video) con intento di danneggiare. In Italia regolamentato dalla legge 71/2017."],
+  ["DigComp 2.2","Framework europeo ufficiale per le competenze digitali dei cittadini, articolato in 5 aree e 21 competenze. Pubblicato dalla Commissione Europea (JRC)."],
+  ["Disinformazione","Informazione falsa diffusa deliberatamente con l'intenzione di ingannare. Diversa dalla misinformazione, che è involontaria."],
+  ["DNS","Domain Name System: 'traduce' i nomi di dominio (es. google.com) in indirizzi IP numerici."],
+  ["Digital footprint","Traccia digitale lasciata dalle attività online di un utente (post, acquisti, ricerche, ecc.)."],
+  ["Dominio / Dominio di secondo livello","Il dominio identifica un sito web (es. 'google.com'). Il dominio di secondo livello è la parte prima del TLD: in 'mase.gov.it', 'gov.it' è il dominio di secondo livello riservato agli enti governativi italiani."],
+  ["Encryption","Processo di codifica dei dati in modo che siano leggibili solo da chi possiede la chiave di decrittazione."],
+  ["Filter bubble","Vedi: Bolla informativa. Fenomeno per cui gli algoritmi mostrano prevalentemente contenuti in linea con le opinioni pregresse dell'utente."],
+  ["Firewall","Sistema di sicurezza che monitora e controlla il traffico di rete in entrata e in uscita."],
+  ["GDPR","General Data Protection Regulation: regolamento UE sulla protezione dei dati personali (2018). Garantisce diritti come accesso, rettifica, cancellazione (diritto all'oblio) e portabilità dei dati."],
+  ["Hardware","Componenti fisici di un sistema informatico (es. CPU, RAM, tastiera, monitor)."],
+  ["HTTPS","Versione sicura dell'HTTP: cifra la comunicazione tra browser e server tramite TLS. Garantisce la cifratura, non necessariamente l'affidabilità del sito."],
+  ["IA generativa","Intelligenza Artificiale in grado di creare contenuti originali (testi, immagini, audio, video) a partire da dati di addestramento. Esempi: ChatGPT, Gemini, DALL-E."],
+  ["Indirizzo IP","Numero univoco che identifica un dispositivo su una rete (es. 192.168.1.1)."],
+  ["Intelligenza artificiale","Ramo dell'informatica che crea sistemi in grado di svolgere compiti che richiederebbero intelligenza umana."],
+  ["Licenza software","Contratto che definisce i termini di utilizzo, distribuzione e modifica di un software."],
+  ["Machine learning","Sottocampo dell'IA in cui i sistemi imparano automaticamente dai dati senza essere esplicitamente programmati."],
+  ["Malware","Software malevolo progettato per danneggiare o infiltrarsi in sistemi informatici (virus, ransomware, spyware…)."],
+  ["Misinformazione","Informazione falsa o imprecisa diffusa involontariamente, senza intenzione di ingannare. Diversa dalla disinformazione (intenzionale)."],
+  ["Motore di ricerca","Servizio web che indicizza e ricerca contenuti online (es. Google, Bing, DuckDuckGo). Diverso dal browser."],
+  ["Navigazione in incognito","Modalità del browser che non salva cronologia, cookie o dati di sessione localmente. Non rende anonimi su Internet: il provider e i siti visitati possono comunque vedere l'IP."],
+  ["Open source","Software con codice sorgente pubblico, liberamente consultabile, modificabile e ridistribuibile."],
+  ["PDF editabile","File PDF con campi compilabili predefiniti (es. moduli). Permette di inserire dati in spazi specifici senza modificare il resto del documento."],
+  ["Phishing","Tecnica di frode online che imita comunicazioni ufficiali per sottrarre credenziali o dati sensibili."],
+  ["Privacy","Diritto alla riservatezza delle informazioni personali; nel digitale, controllo sui propri dati."],
+  ["Privacy Policy","Documento obbligatorio (per legge) in cui un servizio digitale informa gli utenti su quali dati personali raccoglie, come li usa e con chi li condivide."],
+  ["RAM","Random Access Memory: memoria volatile e temporanea usata dal computer durante l'elaborazione. I dati si perdono allo spegnimento."],
+  ["Ransomware","Malware che cifra i file della vittima chiedendo un riscatto per ripristinarli."],
+  ["Regali virtuali (piattaforme)","Funzionalità di social come TikTok e Instagram che permettono agli utenti di inviare denaro ai creator. La piattaforma trattiene una quota e accredita il resto al creator."],
+  ["Sistema operativo","Software di base che gestisce le risorse hardware e fornisce servizi alle applicazioni (es. Windows, macOS, Linux)."],
+  ["Software","Insieme di programmi, istruzioni e dati che permettono al computer di svolgere compiti specifici."],
+  ["Spam","Messaggi indesiderati (email, SMS, messaggi) inviati in massa, spesso a scopo pubblicitario o fraudolento. Vanno segnalati come spam senza aprire allegati o cliccare link."],
+  ["URL","Uniform Resource Locator: indirizzo univoco di una risorsa su Internet (es. https://www.scuola.it/pagina)."],
+  ["VPN","Virtual Private Network: crea un tunnel cifrato per navigare in modo più sicuro e anonimo."],
+  ["Web (World Wide Web)","Servizio che viaggia su Internet: insieme di pagine collegate da link ipertestuali, accessibili via browser con HTTP/HTTPS. Inventato da Tim Berners-Lee nel 1991. Diverso da Internet (l'infrastruttura fisica)."],
+  ["Wi-Fi","Tecnologia wireless per connettere dispositivi a una rete locale tramite onde radio."],
+];
+
+const gl = document.getElementById('glossario-list');
+glossario.forEach(([term, def]) => {
+  const d = document.createElement('div');
+  d.className = 'gloss-item';
+  d.innerHTML = `<div class="gloss-term">${term}</div><div class="gloss-def">${def}</div>`;
+  gl.appendChild(d);
+});
+</script>
+</body>
+</html>
